@@ -117,7 +117,7 @@ local loginLegacyStoragePath=nil
 do
     local licenseScope
 local UXOfficialLicenseConfig = {
-    url = 'https://prime.api-panel.top/connect', game = 'PUBGM',
+    url = 'https://ios.uxofficial.top/connect', game = 'PUBGM',
     timeout = 30, clockSkew = 120, expiryPath = nil,
     manualExpiry = "2027-12-31 23:59:59", tamperTolerance = 5,
     secret = 'DIAMONDYT',
@@ -1324,7 +1324,7 @@ function API.Logout()
 end
 function API.Status()
     return {authorized=API.IsAuthorized(),pending=L.Pending,message=L.Status,
-        errors=API.Errors,lastError=API.LastError,endpoint="https://prime.api-panel.top/connect"}
+        errors=API.Errors,lastError=API.LastError,endpoint="https://ios.uxofficial.top/connect"}
 end
 function API.Update() update() end
 function API.Stop()

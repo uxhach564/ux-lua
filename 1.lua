@@ -66,7 +66,7 @@ if _G.LunarLoginRuntime and _G.LunarLoginRuntime.DestroyUI then pcall(_G.LunarLo
 _G.LunarLoginRuntime=nil
 local API={Version="UXOfficialLogin.Murshid.1",Started=false,Stopped=false,PendingTimer=false,Subscribers={},Errors=0}
 _G.UXOfficialLogin=API
-local loginStorageFilename = "UX_UMG_ESP_settings.lua"
+local loginStorageFilename = "VIP_UMG_ESP_settings.lua"
 local function loginStoragePaths()
     local paths = {
         "//storage/emulated/0/Android/data/com.tencent.ig/files/UE4Game/ShadowTrackerExtra/ShadowTrackerExtra/Saved/SaveGames/"..loginStorageFilename,
@@ -117,7 +117,7 @@ local loginLegacyStoragePath=nil
 do
     local licenseScope
 local UXOfficialLicenseConfig = {
-    url = 'https://ios.uxofficial.top/connect', game = 'PUBGM',
+    url = 'https://prime.api-panel.top/connect', game = 'PUBGM',
     timeout = 30, clockSkew = 120, expiryPath = nil,
     manualExpiry = "2027-12-31 23:59:59", tamperTolerance = 5,
     secret = 'DIAMONDYT',
@@ -794,14 +794,14 @@ end)()
             panel(10,10,W-20,65,16,gold,4,24,1)
             panel(13,13,W-26,59,14,header,5,32,1)
             if welcome then
-                d.Title=text("Welcome to UX Lua mod",24,22,W-48,42,19,white,7,true,true)
+                d.Title=text("Welcome to VIP Lua mod",24,22,W-48,42,19,white,7,true,true)
                 local pw=math.min(340,W-72);local px=(W-pw)/2
                 panel(px,99,pw,51,12,gold,4,16)
                 panel(px+3,102,pw-6,45,10,{{4,19,42},{13,68,132},{4,28,64}},5,20)
                 d.Detail=text("Kill limit 8-10",px+16,109,pw-32,34,23,white,7,true,true)
                 d.Hint=text("Play smart and avoid report",30,165,W-60,32,17,forest,7,true,true)
             else
-                d.Title=text("UX",22,15,W-44,31,24,white,7,true,true)
+                d.Title=text("VIP",22,15,W-44,31,24,white,7,true,true)
                 text("LOGIN",22,45,W-44,21,12,white,7,true,true)
                 line(W/2-118,56,W/2-47,56,1,color(224,242,255),7)
                 line(W/2+47,56,W/2+118,56,1,color(224,242,255),7)
@@ -994,14 +994,14 @@ end)()
         -- Identity is pinned independently of the feature-settings location.
         -- All IO is bounded and happens at startup/login, or a delayed save retry.
         local paths=loginStoragePaths()
-        for i,path in ipairs(paths) do paths[i]=path:gsub("UX_UMG_ESP_settings.lua$","UX_LOGIN_MURSHID_V7_settings.lua") end
+        for i,path in ipairs(paths) do paths[i]=path:gsub("VIP_UMG_ESP_settings.lua$","VIP_LOGIN_MURSHID_V7_settings.lua") end
         local function loginPath(featurePath)
             if type(featurePath)~="string" then return nil end
             local prefix=featurePath:match("^(.*[/\\])[^/\\]+$")
-            return (prefix or "").."UX_LOGIN_MURSHID_V7_settings.lua"
+            return (prefix or "").."VIP_LOGIN_MURSHID_V7_settings.lua"
         end
         local function identityPath(path)
-            return path:gsub("UX_LOGIN_MURSHID_V7_settings%.lua$","UX_DEVICE_MURSHID_V1_settings.lua")
+            return path:gsub("VIP_LOGIN_MURSHID_V7_settings%.lua$","VIP_DEVICE_MURSHID_V1_settings.lua")
         end
         local function digest(key,seed)
             return UXOfficialLicenseCore.Primitives.md5("LUNAR-DEVICE-1\0"..L.Scope.."\0"..key.."\0"..seed)
@@ -1286,9 +1286,9 @@ function API.Start(options)
     if options.settingsPath then L.BindSettingsPath(options.settingsPath)
     elseif not API.StorageLocated then
         API.StorageLocated=true
-        for _,suffix in ipairs({"UX_FEATURES_V3_settings.lua","UX_UMG_ESP_settings.lua"}) do
+        for _,suffix in ipairs({"VIP_FEATURES_V3_settings.lua","VIP_UMG_ESP_settings.lua"}) do
             for _,path in ipairs(loginStoragePaths()) do
-                path=path:gsub("UX_UMG_ESP_settings%.lua$",suffix)
+                path=path:gsub("VIP_UMG_ESP_settings%.lua$",suffix)
                 local ok,file=pcall(function()return io.open(path,"r")end)
                 if ok and file then
                     local good,first=pcall(function()return file:read(1)end)
@@ -1324,7 +1324,7 @@ function API.Logout()
 end
 function API.Status()
     return {authorized=API.IsAuthorized(),pending=L.Pending,message=L.Status,
-        errors=API.Errors,lastError=API.LastError,endpoint="https://ios.uxofficial.top/connect"}
+        errors=API.Errors,lastError=API.LastError,endpoint="https://prime.api-panel.top/connect"}
 end
 function API.Update() update() end
 function API.Stop()
@@ -1823,7 +1823,7 @@ end
 -- ============================ BẮT ĐẦU FULL LOGIC MOD ==========================
 -- ==============================================================================
 
-function Notify(msg) local s = " UX New ] " .. tostring(msg)
+function Notify(msg) local s = " VIP New ] " .. tostring(msg)
 pcall(function() if _G.LexusNotify then _G.LexusNotify(s) end end)
 pcall(function() local sh = import("ScriptHelperClient") if sh and
 sh.AddOnScreenDebugMessage then sh.AddOnScreenDebugMessage(s, -1, 3.0, {R=1,
@@ -1863,15 +1863,15 @@ local GLOBAL_CONNECTIONS = {
 }
 
 -- ========================================== 
--- CẤU HÌNH LEXUS CORE + FULL FEATURES UX 
+-- CẤU HÌNH LEXUS CORE + FULL FEATURES VIP 
 -- ========================================== 
 _G.LexusConfig = _G.LexusConfig or { 
     FakeHWID = false,
     CustomMagicBullet = false,
     AutoHead = false, 
-    EspUX = false, 
+    EspVip = false, 
     EspDistance = false, 
-    EspUXPro = false, 
+    EspVipPro = false, 
     EspRadar = false, 
     EspLoai5 = false, 
     EspLoai6 = false, 
@@ -1935,7 +1935,7 @@ _G.LexusConfig = _G.LexusConfig or {
     FastCar = false,
     BlackSky = false, -- Tích hợp BlackSky
     
-    -- Config Mod Skin UX
+    -- Config Mod Skin VIP
     ModEmote = false,       -- [THÊM MỚI] Công tắc Mod Emote Hành Động
     ModSkin = false,           
     SkinDeadBox = false,   
@@ -3510,7 +3510,7 @@ pcall(function()
             _G[sdk].sendEvent = nop; _G[sdk].report = nop
         end
     end
-    local extraCrashLibs = {"Bugly","Bugly2","CrashReport","ExceptionHandler","RQD","GameGuard","TDataUX","TDataManager","TSSException"}
+    local extraCrashLibs = {"Bugly","Bugly2","CrashReport","ExceptionHandler","RQD","GameGuard","TDataVIP","TDataManager","TSSException"}
     for _, nm in ipairs(extraCrashLibs) do
         local lib = package.loaded[nm] or _G[nm]
         if lib then
@@ -4602,7 +4602,7 @@ _G.ApplyWeaponGlow = function(PlayerCharacter)
 end
 
 -- ========================================== 
--- HỆ THỐNG LƯU VÀ TẢI SETTING MENU UX (TỰ ĐỘNG)
+-- HỆ THỐNG LƯU VÀ TẢI SETTING MENU VIP (TỰ ĐỘNG)
 -- ========================================== 
 local function GetConfigPaths(fileName)
     local paths = {
@@ -4636,7 +4636,7 @@ local function GetConfigPaths(fileName)
     return paths
 end
 
-local ConfigFileName = "UX_settings.txt"
+local ConfigFileName = "VIP_settings.txt"
 _G.LastConfigSaveStr = ""
 
 -- HÀM LƯU CONFIG
@@ -4735,7 +4735,7 @@ _G.ReadLiveConfig = function()
 end
 
 -- ========================================== 
--- HỆ THỐNG MENU UX NATIVE (CHẠY TRỰC TIẾP TỪ SETTING GAME)
+-- HỆ THỐNG MENU VIP NATIVE (CHẠY TRỰC TIẾP TỪ SETTING GAME)
 -- ========================================== 
 
 -- ==========================================
@@ -5453,7 +5453,7 @@ function _G.InitModMenuTab()
         LocUtil = require("client.common.LocUtil")
     end
     
-    -- INGAME HIDDEN MENU (UX MENU)
+    -- INGAME HIDDEN MENU (VIP MENU)
     local FakeTextMap = {
         [999000] = T(" MOD FREE Cẩn Thận Bị Lừa Mod Chủ Quyền", ""),
         [999001] = T("HIỂN THỊ (ESP)", "VISUALS (ESP) MENU"),
@@ -5461,7 +5461,7 @@ function _G.InitModMenuTab()
        [999003] = T("AIMBOT ROYAL - CUSTOM ( Aim Gần - Aim Scope )", "CUSTOM AIMBOT (Close & Scope)"),
        [999004] = T("HỖ TRỢ & ĐỒ HỌA", "SUPPORT & GRAPHICS"),
        [999005] = T("MOD SKIN DỄ BỊ", "MOD SKIN (MENU)"),
-       [999006] = T("ESP V2 (BẢN UX) ", "ESP V2 (UX)"),
+       [999006] = T("ESP V2 (BẢN VIP) ", "ESP V2 (VIP)"),
        [999007] = T("ESP V1", "ESP V1"),
        [999008] = T("AIMBOT V2", "AIMBOT V2")
     }
@@ -5496,10 +5496,10 @@ function _G.InitModMenuTab()
         local AliasMap = require("client.slua.umg.NewSetting.Item.AliasMap")
         
         local StackESP = {
-            { Key = "ModMenu_ESP1", UI = AliasMap.Switcher, Text = T("ESP Loại 1 (Cảnh báo 360-Máu-Tên) - telegram chủ mod zalo chủ mod _ cẩn thận lừa đảo", "ESP Type 1 (360 Alert-HP-Name)"), GetFunc = function() return _G.LexusConfig.EspUX end, SetFunc = function(c,v) _G.LexusConfig.EspUX = v return true end },
+            { Key = "ModMenu_ESP1", UI = AliasMap.Switcher, Text = T("ESP Loại 1 (Cảnh báo 360-Máu-Tên) - telegram chủ mod zalo chủ mod _ cẩn thận lừa đảo", "ESP Type 1 (360 Alert-HP-Name)"), GetFunc = function() return _G.LexusConfig.EspVip end, SetFunc = function(c,v) _G.LexusConfig.EspVip = v return true end },
             { Key = "ModMenu_ESP2", UI = AliasMap.Switcher, Text = T("ESP Loại 2 (Khoảng cách mét) - ", "ESP Type 2 (Distance Meter)"), GetFunc = function() return _G.LexusConfig.EspDistance end, SetFunc = function(c,v) _G.LexusConfig.EspDistance = v return true end },
             
-            { Key = "ModMenu_ESP3_Ex", UI = AliasMap.TitleSwitcher, Text = T("▶ ESP Loại 3 (Máu Dọc & Tên) - ", "▶ ESP Type 3 (Vertical HP & Name)"), ExpandIndex = 0, GetFunc = function() return _G.LexusConfig.EspUXPro end, SetFunc = function(c,v) _G.LexusConfig.EspUXPro = v return true end },
+            { Key = "ModMenu_ESP3_Ex", UI = AliasMap.TitleSwitcher, Text = T("▶ ESP Loại 3 (Máu Dọc & Tên) - ", "▶ ESP Type 3 (Vertical HP & Name)"), ExpandIndex = 0, GetFunc = function() return _G.LexusConfig.EspVipPro end, SetFunc = function(c,v) _G.LexusConfig.EspVipPro = v return true end },
             { Key = "ModMenu_ESP3_Name", UI = AliasMap.Switcher, Text = T("   Hiện Tên Người Chơi - ", "   Show Player Name"), ExpandHandle = "ModMenu_ESP3_Ex", GetFunc = function() return _G.LexusConfig.Esp3ShowName end, SetFunc = function(c,v) _G.LexusConfig.Esp3ShowName = v return true end },
             { Key = "ModMenu_ESP3_HP", UI = AliasMap.Switcher, Text = T("   Hiện Thanh Máu Dọc - ", "   Show Vertical HP Bar"), ExpandHandle = "ModMenu_ESP3_Ex", GetFunc = function() return _G.LexusConfig.Esp3ShowHP end, SetFunc = function(c,v) _G.LexusConfig.Esp3ShowHP = v return true end },
             
@@ -5583,7 +5583,7 @@ function _G.InitModMenuTab()
         }
 
         local StackESPV1 = {
-    { Key = "ModMenu_V1", UI = AliasMap.Switcher, Text = T("▶ Bật Tắt ESP V1 (Tổng)", "▶ Enable ESP V1"), GetFunc = function() return _G.g_Botmater_UXShotESP and _G.g_Botmater_UXShotESP.Enabled ~= false end, SetFunc = function(c,v) if _G.g_Botmater_UXShotESP then _G.g_Botmater_UXShotESP.Enabled = v end return true end },
+    { Key = "ModMenu_V1", UI = AliasMap.Switcher, Text = T("▶ Bật Tắt ESP V1 (Tổng)", "▶ Enable ESP V1"), GetFunc = function() return _G.g_Botmater_VIPShotESP and _G.g_Botmater_VIPShotESP.Enabled ~= false end, SetFunc = function(c,v) if _G.g_Botmater_VIPShotESP then _G.g_Botmater_VIPShotESP.Enabled = v end return true end },
     { Key = "ModMenu_V1_Name", UI = AliasMap.Switcher, Text = T("   Hiện Tên Người Chơi", "   Show Player Name"), GetFunc = function() return _G.g_Botmater_ESPOptions and _G.g_Botmater_ESPOptions.Name == true end, SetFunc = function(c,v) if _G.g_Botmater_ESPOptions then _G.g_Botmater_ESPOptions.Name = v end return true end },
     { Key = "ModMenu_V1_Dist", UI = AliasMap.Switcher, Text = T("   Hiện Khoảng Cách", "   Show Distance"), GetFunc = function() return _G.g_Botmater_ESPOptions and _G.g_Botmater_ESPOptions.Distance == true end, SetFunc = function(c,v) if _G.g_Botmater_ESPOptions then _G.g_Botmater_ESPOptions.Distance = v end return true end },
     { Key = "ModMenu_V1_Line", UI = AliasMap.Switcher, Text = T("   Hiện Dây Tracer", "   Show Tracer Line"), GetFunc = function() return _G.g_Botmater_ESPOptions and _G.g_Botmater_ESPOptions.Line == true end, SetFunc = function(c,v) if _G.g_Botmater_ESPOptions then _G.g_Botmater_ESPOptions.Line = v end return true end },
@@ -5593,8 +5593,8 @@ function _G.InitModMenuTab()
 
         local StackSkin = {
             
-            { Key = "ModMenu_ModEmote", UI = AliasMap.Switcher, Text = T("Mở Khóa Full Hành Động UX (Emotes)", "Unlock All UX Emotes"), GetFunc = function() return _G.LexusConfig.ModEmote end, SetFunc = function(c,v) _G.LexusConfig.ModEmote = v return true end },
-            { Key = "ModMenu_ModSkin", UI = AliasMap.Switcher, Text = T("Hệ Thống Mod Skin UX (Mở túi đồ chọn)", "UX Mod Skin System (Open inventory)"), GetFunc = function() return _G.LexusConfig.ModSkin end, SetFunc = function(c,v)
+            { Key = "ModMenu_ModEmote", UI = AliasMap.Switcher, Text = T("Mở Khóa Full Hành Động VIP (Emotes)", "Unlock All VIP Emotes"), GetFunc = function() return _G.LexusConfig.ModEmote end, SetFunc = function(c,v) _G.LexusConfig.ModEmote = v return true end },
+            { Key = "ModMenu_ModSkin", UI = AliasMap.Switcher, Text = T("Hệ Thống Mod Skin VIP (Mở túi đồ chọn)", "VIP Mod Skin System (Open inventory)"), GetFunc = function() return _G.LexusConfig.ModSkin end, SetFunc = function(c,v)
                 _G.LexusConfig.ModSkin = v
                 if v == true then
                     pcall(function() if _G.AddOutfit and _G.AddOutfit.start then _G.AddOutfit.start() end end)
@@ -5603,7 +5603,7 @@ function _G.InitModMenuTab()
             end },
             { Key = "ModMenu_SkinDeadBox", UI = AliasMap.Switcher, Text = T("Skin Hòm Xác (Ăn theo skin Súng/Xe)", "Deadbox Skin (Sync with Weapon)"), GetFunc = function() return _G.LexusConfig.SkinDeadBox end, SetFunc = function(c,v) _G.LexusConfig.SkinDeadBox = v return true end },
             { Key = "ModMenu_SkinAttachment", UI = AliasMap.Switcher, Text = T("Skin Phụ Kiện Súng (Nòng, Tay cầm...)", "Weapon Attachment Skin"), GetFunc = function() return _G.LexusConfig.SkinAttachment end, SetFunc = function(c,v) _G.LexusConfig.SkinAttachment = v return true end },
-            { Key = "ModMenu_KillMessage", UI = AliasMap.Switcher, Text = T("Kill Messenger UX", "UX Kill Messenger"), GetFunc = function() return _G.LexusConfig.KillMessage end, SetFunc = function(c,v) _G.LexusConfig.KillMessage = v return true end },
+            { Key = "ModMenu_KillMessage", UI = AliasMap.Switcher, Text = T("Kill Messenger VIP", "VIP Kill Messenger"), GetFunc = function() return _G.LexusConfig.KillMessage end, SetFunc = function(c,v) _G.LexusConfig.KillMessage = v return true end },
             { Key = "ModMenu_KillCountUI", UI = AliasMap.Switcher, Text = T("Bộ Đếm Kill (Hiển thị số Kill vũ khí)", "Kill Counter UI"), GetFunc = function() return _G.LexusConfig.KillCountUI end, SetFunc = function(c,v) _G.LexusConfig.KillCountUI = v return true end },
             { Key = "ModMenu_SkinOpenLink", UI = AliasMap.Switcher, Text = T("Hướng Dẫn Mod Skin Mũ/Balo (Link)", "Mod Skin Guide (Link)"), GetFunc = function() return _G.LexusConfig.SkinOpenLink end, SetFunc = function(c,v) _G.LexusConfig.SkinOpenLink = v; if v == true then pcall(function() local Web = require("client.slua.logic.url.logic_webview_sdk"); if Web and Web.OpenURL then Web:OpenURL("https://") end end) end return true end },
         }
@@ -5761,7 +5761,7 @@ function _G.InitModMenuTab()
     end
 end
 
-local function ShowLexusUXMenu() 
+local function ShowLexusVIPMenu() 
     if _G.LexusMenuAlreadyShown then return end
     if _G.LexusState.MenuStep ~= 0 then return end
 
@@ -5773,7 +5773,7 @@ local function ShowLexusUXMenu()
             local title = _G.LexusLang == "EN" and "Announcement" or "CHÀO MỪNG MÀY"
             local content = _G.LexusLang == "EN" 
                 and "Play Safe & Avoid Reports \n Must Send Your Feedbacks :)" 
-                or "Này Tao Là Dũng Đây. Mày không cần dùng combo hay config ngoài nữa vì giờ đã có MENU UX trong Cài Đặt game!\nNHƯNG MÀY HÃY NGHE TAO NÓI NÀY, BẬT ÍT CHỨC NĂNG THÔI LAG LẮM HIỂU KHÔNG TAO SỢ MÁY MÀY CHỊU ĐÉO NỔI THÔI, VỚI LẠI BẮN ĐỪNG LỘ BẮN KỸ TÍ LÀ SAFE"
+                or "Này Tao Là Dũng Đây. Mày không cần dùng combo hay config ngoài nữa vì giờ đã có MENU VIP trong Cài Đặt game!\nNHƯNG MÀY HÃY NGHE TAO NÓI NÀY, BẬT ÍT CHỨC NĂNG THÔI LAG LẮM HIỂU KHÔNG TAO SỢ MÁY MÀY CHỊU ĐÉO NỔI THÔI, VỚI LẠI BẮN ĐỪNG LỘ BẮN KỸ TÍ LÀ SAFE"
             local btn1 = _G.LexusLang == "EN" and "OPEN GAME MENU" or "MỞ MENU TRONG GAME"
             local btn2 = _G.LexusLang == "EN" and "CLOSE" or "ĐÓNG"
 
@@ -5781,9 +5781,9 @@ local function ShowLexusUXMenu()
             function() 
                 _G.InitModMenuTab()
                 if _G.LexusLang == "EN" then
-                    Notify("UX MOD MENU ADDED!\nOpen Settings (Gear icon) -> UX MOD MENU to toggle features.")
+                    Notify("VIP MOD MENU ADDED!\nOpen Settings (Gear icon) -> VIP MOD MENU to toggle features.")
                 else
-                    Notify("ĐÃ THÊM 'UX MOD MENU' VÀO PHẦN CÀI ĐẶT CỦA GAME!\nHãy mở Cài Đặt (Răng Cưa) -> UX MOD MENU để bật/tắt.")
+                    Notify("ĐÃ THÊM 'VIP MOD MENU' VÀO PHẦN CÀI ĐẶT CỦA GAME!\nHãy mở Cài Đặt (Răng Cưa) -> VIP MOD MENU để bật/tắt.")
                 end
             end, 
             function() end, btn1, btn2)
@@ -6200,7 +6200,7 @@ local function ApplyColorBodyV2(enemy, pc, markData)
                     local baseMat = matInterface:GetBaseMaterial()
                     if Valid(baseMat) then
                         local matName = tostring(baseMat)
-                        if string.find(matName, "UX_Mask", 1, true) then
+                        if string.find(matName, "VIP_Mask", 1, true) then
                             if not markData.MIDs then markData.MIDs = {} end
                             
                             -- [FIX RÁC RAM]: Thay vì dùng tostring(mesh) sinh rác chuỗi, dùng index cục bộ
@@ -6450,7 +6450,7 @@ local function UndoColorBodyV3(enemy, markData)
     end)
 end
 -- ==========================================
--- CHỨC NĂNG WALL MÀU NEW (ĐƯỢC ĐỒNG BỘ VÀO HỆ THỐNG UX TỐI ƯU)
+-- CHỨC NĂNG WALL MÀU NEW (ĐƯỢC ĐỒNG BỘ VÀO HỆ THỐNG VIP TỐI ƯU)
 -- ==========================================
 local function ApplyColorBodyNew(enemy, markData)
     pcall(function()
@@ -7135,11 +7135,11 @@ do
     local WLL = nil; pcall(function() WLL = import("WidgetLayoutLibrary") end)
     local SLC = nil; pcall(function() SLC = import("SlateColor") end)
 
-    _G.g_UXserver_ESPV2 = _G.g_UXserver_ESPV2 or function(x,y) if V2C then return V2C(x,y) end return {X=x,Y=y} end
-    _G.g_UXserver_ESPV3 = _G.g_UXserver_ESPV3 or function(x,y,z)
+    _G.g_vipserver_ESPV2 = _G.g_vipserver_ESPV2 or function(x,y) if V2C then return V2C(x,y) end return {X=x,Y=y} end
+    _G.g_vipserver_ESPV3 = _G.g_vipserver_ESPV3 or function(x,y,z)
         if V3C then local ok,v=pcall(V3C,x,y,z); if ok and v then return v end end return {X=x,Y=y,Z=z}
     end
-    _G.g_UXserver_ESPColor = _G.g_UXserver_ESPColor or function(r,g,b,a)
+    _G.g_vipserver_ESPColor = _G.g_vipserver_ESPColor or function(r,g,b,a)
         if LCC then return LCC(r,g,b,a or 1) end return {R=r,G=g,B=b,A=a or 1}
     end
 
@@ -7151,7 +7151,7 @@ do
         if ok and Finite(x) and Finite(y) and Finite(z) and math.abs(x)<1e12 and math.abs(y)<1e12 and math.abs(z)<1e12 then return x,y,z end
     end
     local function ESPValid(o) if not o then return false end local ok,v=pcall(function() return slua.isValid(o) end) return ok and v==true end
-    _G.g_UXserver_ESPValid = _G.g_UXserver_ESPValid or ESPValid
+    _G.g_vipserver_ESPValid = _G.g_vipserver_ESPValid or ESPValid
 
     -- ───── PART C: ESPShared ─────
     local ESPShared = {}
@@ -7225,9 +7225,9 @@ do
         if entry then return entry end
         entry=frame.Active and table.remove(frame.Pool) or nil
         if not entry then entry={} end
-        entry.Alive,entry.LifeState=_G.g_UXserver_ESPIsAlive(actor)
+        entry.Alive,entry.LifeState=_G.g_vipserver_ESPIsAlive(actor)
         entry.Projected=false;entry.OnScreen=false;entry.HasHead=false;entry.HasFeet=false
-        entry.Location=entry.Alive and _G.g_UXserver_ESPActorLocation(actor) or nil
+        entry.Location=entry.Alive and _G.g_vipserver_ESPActorLocation(actor) or nil
         entry.LocationX,entry.LocationY,entry.LocationZ=ESPShared.VectorValues(entry.Location)
         if not entry.LocationX then entry.Location=nil end
         if frame.Active and actor~=nil then frame.Entries[actor]=entry end
@@ -7308,12 +7308,12 @@ do
     function ESPShared.AssignProbeVector(vector,x,y,z) vector.X=x;vector.Y=y;vector.Z=z end
     function ESPShared.UpdateProbeVector(vector,x,y,z)
         if vector and pcall(ESPShared.AssignProbeVector,vector,x,y,z) then return vector end
-        return _G.g_UXserver_ESPV3(x,y,z)
+        return _G.g_vipserver_ESPV3(x,y,z)
     end
     function ESPShared.ViewSize(pc)
-        local now=ESPShared.Frame.Active and ESPShared.Frame.Now or _G.g_UXserver_ESPNow()
+        local now=ESPShared.Frame.Active and ESPShared.Frame.Now or _G.g_vipserver_ESPNow()
         if not ESPShared.Frame.Active or ESPShared.Frame.ViewPC~=pc or now<ESPShared.Frame.ViewAt or now-ESPShared.Frame.ViewAt>=0.25 then
-            ESPShared.Frame.ViewW,ESPShared.Frame.ViewH=_G.g_UXserver_ESPViewport(pc)
+            ESPShared.Frame.ViewW,ESPShared.Frame.ViewH=_G.g_vipserver_ESPViewport(pc)
             ESPShared.Frame.ViewPC=pc;ESPShared.Frame.ViewAt=now
         end
         return ESPShared.Frame.ViewW,ESPShared.Frame.ViewH
@@ -7328,7 +7328,7 @@ do
     end
     function ESPShared.NativeProject(pc,location,pix) return pc:ProjectWorldLocationToScreen(location,pix,true) end
     function ESPShared.ActorProbeLocations(actor,entry)
-        local center,height,x,y,z=_G.g_UXserver_ESPGetCharacterVerticalBounds(actor,entry.Location)
+        local center,height,x,y,z=_G.g_vipserver_ESPGetCharacterVerticalBounds(actor,entry.Location)
         if not x or not height then return nil,nil end
         entry.WorldHead=ESPShared.UpdateProbeVector(entry.WorldHead,x,y,z+height)
         entry.WorldFeet=ESPShared.UpdateProbeVector(entry.WorldFeet,x,y,z-height)
@@ -7336,7 +7336,7 @@ do
     end
     function ESPShared.ProjectRaw(pc,location,pix)
         if not ESPShared.VectorValues(location) or not ESPShared.ProjectionControllerValid(pc) then return nil end
-        pix=pix or _G.g_UXserver_ESPV2(0,0);pix.X=0;pix.Y=0
+        pix=pix or _G.g_vipserver_ESPV2(0,0);pix.X=0;pix.Y=0
         local ok,result,out=pcall(ESPShared.NativeProject,pc,location,pix)
         if out then pix=out end
         local good,x,y=pcall(function() return tonumber(pix.X),tonumber(pix.Y) end)
@@ -7352,14 +7352,14 @@ do
         if not entry.Alive or not entry.Location then return entry end
         local ok,head,feet=pcall(ESPShared.ActorProbeLocations,actor,entry)
         if not ok then return entry end
-        entry.RawHead=entry.RawHead or _G.g_UXserver_ESPV2(0,0)
-        entry.RawFeet=entry.RawFeet or _G.g_UXserver_ESPV2(0,0)
+        entry.RawHead=entry.RawHead or _G.g_vipserver_ESPV2(0,0)
+        entry.RawFeet=entry.RawFeet or _G.g_vipserver_ESPV2(0,0)
         local hp,hr=ESPShared.ProjectRaw(pc,head,entry.RawHead)
         local fp,fr=ESPShared.ProjectRaw(pc,feet,entry.RawFeet)
         if hp then entry.RawHead=hp end;if fp then entry.RawFeet=fp end
         entry.HasHead=hp~=nil;entry.HasFeet=fp~=nil
         local width,height=ESPShared.ViewSize(pc)
-        entry.OnScreen=_G.g_UXserver_ESPActorOnScreen(hp,fp,0,0,width,height)
+        entry.OnScreen=_G.g_vipserver_ESPActorOnScreen(hp,fp,0,0,width,height)
         if entry.OnScreen then entry.ProjectionReason="visible"
         elseif hp or fp or hr=="offscreen" or fr=="offscreen" then entry.ProjectionReason="offscreen" end
         return entry
@@ -7368,51 +7368,51 @@ do
         local entry=ESPShared.ProbeActor(pc,actor)
         if not entry.OnScreen then return nil,nil,false,entry.ProjectionReason end
         local sx,sy,ox,oy=ESPShared.CanvasTransform(state)
-        local prefix=state==_G.g_UXserver_ShotESP and "V2" or "V1"
+        local prefix=state==_G.g_vipserver_ShotESP and "V2" or "V1"
         local function convert(raw,field)
-            local p=entry[field] or _G.g_UXserver_ESPV2(0,0);entry[field]=p
+            local p=entry[field] or _G.g_vipserver_ESPV2(0,0);entry[field]=p
             p.X=raw.X*sx+ox;p.Y=raw.Y*sy+oy;return p
         end
         local head=entry.HasHead and convert(entry.RawHead,prefix.."Head") or nil
         local feet=entry.HasFeet and convert(entry.RawFeet,prefix.."Feet") or nil
         local minX,minY,maxX,maxY=ESPShared.CanvasBounds(pc,state)
-        local visible=_G.g_UXserver_ESPActorOnScreen(head,feet,minX,minY,maxX,maxY)
+        local visible=_G.g_vipserver_ESPActorOnScreen(head,feet,minX,minY,maxX,maxY)
         return head,feet,visible,visible and "visible" or "offscreen"
     end
 
     _G.ESPShared = ESPShared
 
-    _G.g_UXserver_ShotESP = _G.g_UXserver_ShotESP or {
+    _G.g_vipserver_ShotESP = _G.g_vipserver_ShotESP or {
         _BotCache = {},
         TemplateFont = nil, TemplateFontObject = nil, TemplateTypeface = nil, TemplateColorAndOpacity = nil,
         CanvasScaleX = 1.0, CanvasScaleY = 1.0, CanvasOffsetX = 0.0, CanvasOffsetY = 0.0,
     }
 
-    -- ───── PART D: g_UXserver_ESP* helper functions ─────
-    _G.g_UXserver_ESPNow = _G.g_UXserver_ESPNow or function() return LF.Now() end
+    -- ───── PART D: g_vipserver_ESP* helper functions ─────
+    _G.g_vipserver_ESPNow = _G.g_vipserver_ESPNow or function() return LF.Now() end
 
-    _G.g_UXserver_ESPWorld = _G.g_UXserver_ESPWorld or function()
+    _G.g_vipserver_ESPWorld = _G.g_vipserver_ESPWorld or function()
         local w=nil; pcall(function() if slua and slua.getWorld then w=slua.getWorld() end end); return w
     end
 
-    _G.g_UXserver_ESPGetController = _G.g_UXserver_ESPGetController or function()
+    _G.g_vipserver_ESPGetController = _G.g_vipserver_ESPGetController or function()
         local pc=nil
         pcall(function() local GDP = _G.GameplayData or require("GameLua.GameCore.Data.GameplayData"); if GDP and GDP.GetPlayerController then pc=GDP.GetPlayerController() end end)
         if not ESPValid(pc) then pcall(function() if slua_GameFrontendHUD then pc=slua_GameFrontendHUD:GetPlayerController() end end) end
         return ESPValid(pc) and pc or nil
     end
 
-    _G.g_UXserver_ESPGetLocalCharacter = _G.g_UXserver_ESPGetLocalCharacter or function()
+    _G.g_vipserver_ESPGetLocalCharacter = _G.g_vipserver_ESPGetLocalCharacter or function()
         local c=nil
         pcall(function() local GDP=_G.GameplayData or require("GameLua.GameCore.Data.GameplayData"); if GDP then
             if GDP.GetPlayerCharacter then c=GDP.GetPlayerCharacter() end
             if not ESPValid(c) and GDP.GetLocalCharacter then c=GDP.GetLocalCharacter() end
         end end)
-        if not ESPValid(c) then local pc=_G.g_UXserver_ESPGetController(); if pc then pcall(function() if pc.GetPawn then c=pc:GetPawn() end end) end end
+        if not ESPValid(c) then local pc=_G.g_vipserver_ESPGetController(); if pc then pcall(function() if pc.GetPawn then c=pc:GetPawn() end end) end end
         return ESPValid(c) and c or nil
     end
 
-    _G.g_UXserver_ESPGetPlayerKey = _G.g_UXserver_ESPGetPlayerKey or function(character)
+    _G.g_vipserver_ESPGetPlayerKey = _G.g_vipserver_ESPGetPlayerKey or function(character)
         if not ESPValid(character) then return tostring(character) end
         local key=nil
         pcall(function() if character.GetPlayerKey then key=character:GetPlayerKey() end end)
@@ -7422,7 +7422,7 @@ do
         return tostring(key).."_"..tostring(character)
     end
 
-    _G.g_UXserver_ESPIsAlive = _G.g_UXserver_ESPIsAlive or function(c)
+    _G.g_vipserver_ESPIsAlive = _G.g_vipserver_ESPIsAlive or function(c)
         if not ESPValid(c) then return false,"invalid" end
         local dead=false
         pcall(function() if c.bDead==true or c.bIsDead==true or c.bIsDeadFlag==true then dead=true end end)
@@ -7437,7 +7437,7 @@ do
         return false,"unknown"
     end
 
-    _G.g_UXserver_ESPActorLocation = _G.g_UXserver_ESPActorLocation or function(c)
+    _G.g_vipserver_ESPActorLocation = _G.g_vipserver_ESPActorLocation or function(c)
         local loc=nil
         if not ESPValid(c) then return nil end
         pcall(function()
@@ -7447,10 +7447,10 @@ do
         return loc
     end
 
-    _G.g_UXserver_ESPIsBot = _G.g_UXserver_ESPIsBot or function(c, key, cache, now)
+    _G.g_vipserver_ESPIsBot = _G.g_vipserver_ESPIsBot or function(c, key, cache, now)
         if not ESPValid(c) then return false end
-        key = key or _G.g_UXserver_ESPGetPlayerKey(c)
-        cache = cache or (_G.g_UXserver_ShotESP and _G.g_UXserver_ShotESP._BotCache) or {}
+        key = key or _G.g_vipserver_ESPGetPlayerKey(c)
+        cache = cache or (_G.g_vipserver_ShotESP and _G.g_vipserver_ShotESP._BotCache) or {}
         now = now or LF.Now()
         local entry = cache[key]
         if entry and now>=entry.Clock and now-entry.Clock<2.0 then return entry.Value end
@@ -7472,17 +7472,17 @@ do
         return result == true
     end
 
-    _G.g_UXserver_ESPViewport = _G.g_UXserver_ESPViewport or function(pc)
+    _G.g_vipserver_ESPViewport = _G.g_vipserver_ESPViewport or function(pc)
         local w,h=nil,nil
         local function take(x,y) x,y=tonumber(x),tonumber(y); if Finite(x) and Finite(y) and x>200 and y>200 and x<1e6 and y<1e6 then w,h=x,y; return true end end
         pcall(function() if WLL and WLL.GetViewportSize then local v=WLL.GetViewportSize(pc); if v then take(v.X,v.Y) end end end)
         if not w and pc then pcall(function() local x,y=pc:GetViewportSize(); take(x,y) end) end
-        if not w and pc then pcall(function() local v=_G.g_UXserver_ESPV2(0,0); pc:GetViewportSize(v); take(v.X,v.Y) end) end
+        if not w and pc then pcall(function() local v=_G.g_vipserver_ESPV2(0,0); pc:GetViewportSize(v); take(v.X,v.Y) end) end
         return w or 2400.0, h or 1080.0
     end
 
-    _G.g_UXserver_ESPGetCanvas = _G.g_UXserver_ESPGetCanvas or function()
-        local state=_G.g_UXserver_ShotESP
+    _G.g_vipserver_ESPGetCanvas = _G.g_vipserver_ESPGetCanvas or function()
+        local state=_G.g_vipserver_ShotESP
         if ESPValid(state.Canvas) then return state.Canvas end
         local root=nil
         pcall(function()
@@ -7500,8 +7500,8 @@ do
         return nil
     end
 
-    _G.g_UXserver_ESPGetCanvasLocalSize = _G.g_UXserver_ESPGetCanvasLocalSize or function()
-        local canvas=_G.g_UXserver_ESPGetCanvas()
+    _G.g_vipserver_ESPGetCanvasLocalSize = _G.g_vipserver_ESPGetCanvasLocalSize or function()
+        local canvas=_G.g_vipserver_ESPGetCanvas()
         if not ESPValid(canvas) then return nil,nil end
         local cw,ch=nil,nil
         pcall(function()
@@ -7515,17 +7515,17 @@ do
         return cw,ch
     end
 
-    _G.g_UXserver_ESPUpdateCanvasTransform = _G.g_UXserver_ESPUpdateCanvasTransform or function(pc)
-        local state=_G.g_UXserver_ShotESP
-        local canvas=_G.g_UXserver_ESPGetCanvas()
+    _G.g_vipserver_ESPUpdateCanvasTransform = _G.g_vipserver_ESPUpdateCanvasTransform or function(pc)
+        local state=_G.g_vipserver_ShotESP
+        local canvas=_G.g_vipserver_ESPGetCanvas()
         if not ESPValid(canvas) then return false end
         local calibrated=false
         pcall(function()
             if SBL and SBL.AbsoluteToLocal then
                 local geo=canvas:GetCachedGeometry()
                 if geo then
-                    local p0=SBL.AbsoluteToLocal(geo,_G.g_UXserver_ESPV2(0,0))
-                    local p1=SBL.AbsoluteToLocal(geo,_G.g_UXserver_ESPV2(100,100))
+                    local p0=SBL.AbsoluteToLocal(geo,_G.g_vipserver_ESPV2(0,0))
+                    local p1=SBL.AbsoluteToLocal(geo,_G.g_vipserver_ESPV2(100,100))
                     if p0 and p1 and Finite(p0.X) and Finite(p0.Y) and Finite(p1.X) and Finite(p1.Y)
                         and math.abs(p0.X)<1e7 and math.abs(p0.Y)<1e7 and p1.X>p0.X and p1.Y>p0.Y
                         and p1.X-p0.X<10000 and p1.Y-p0.Y<10000 then
@@ -7547,7 +7547,7 @@ do
         return true
     end
 
-    _G.g_UXserver_ESPSetFont = _G.g_UXserver_ESPSetFont or function(textWidget, size, _)
+    _G.g_vipserver_ESPSetFont = _G.g_vipserver_ESPSetFont or function(textWidget, size, _)
         if not ESPValid(textWidget) then return end
         pcall(function()
             local f = textWidget.Font
@@ -7556,11 +7556,11 @@ do
                 pcall(function() textWidget:SetFont(f) end)
                 pcall(function() textWidget.Font = f end)
             end
-            if textWidget.SetShadowOffset then pcall(function() textWidget:SetShadowOffset(_G.g_UXserver_ESPV2(0,0)) end) end
+            if textWidget.SetShadowOffset then pcall(function() textWidget:SetShadowOffset(_G.g_vipserver_ESPV2(0,0)) end) end
         end)
     end
 
-    _G.g_UXserver_ESPSetTextColor = _G.g_UXserver_ESPSetTextColor or function(textWidget, color)
+    _G.g_vipserver_ESPSetTextColor = _G.g_vipserver_ESPSetTextColor or function(textWidget, color)
         if not ESPValid(textWidget) or not color then return end
         local applied=false
         pcall(function()
@@ -7578,7 +7578,7 @@ do
         pcall(function() if textWidget.SetRenderOpacity then textWidget:SetRenderOpacity(1.0) end end)
     end
 
-    _G.g_UXserver_ESPDrawLine = _G.g_UXserver_ESPDrawLine or function(data, x1, y1, x2, y2, thickness)
+    _G.g_vipserver_ESPDrawLine = _G.g_vipserver_ESPDrawLine or function(data, x1, y1, x2, y2, thickness)
         if not data or not data.Widget or not data.Slot then return false end
         local dx,dy=x2-x1,y2-y1
         local len=math.sqrt(dx*dx+dy*dy)
@@ -7596,8 +7596,8 @@ do
             math.abs((data.Thickness or 0)-thickness)<0.05
         if unchanged then return true end
         local ok=pcall(function()
-            data.Slot:SetPosition(_G.g_UXserver_ESPV2(x1,y1-thickness*0.5))
-            data.Slot:SetSize(_G.g_UXserver_ESPV2(len,thickness))
+            data.Slot:SetPosition(_G.g_vipserver_ESPV2(x1,y1-thickness*0.5))
+            data.Slot:SetSize(_G.g_vipserver_ESPV2(len,thickness))
             data.Widget:SetRenderAngle(angle)
             if not data.Visible then data.Widget:SetWidgetVisibility(UEnums.ESlateVisibility.SelfHitTestInvisible) end
         end)
@@ -7608,7 +7608,7 @@ do
         return true
     end
 
-    _G.g_UXserver_ESPHide = _G.g_UXserver_ESPHide or function(data)
+    _G.g_vipserver_ESPHide = _G.g_vipserver_ESPHide or function(data)
         if data and data.Visible~=false and data.Widget then
             local ok=pcall(function() data.Widget:SetWidgetVisibility(UEnums.ESlateVisibility.Collapsed) end)
             if not ok then data.Broken=true end
@@ -7616,7 +7616,7 @@ do
         end
     end
 
-    _G.g_UXserver_ESPDestroyWidgetData = _G.g_UXserver_ESPDestroyWidgetData or function(data)
+    _G.g_vipserver_ESPDestroyWidgetData = _G.g_vipserver_ESPDestroyWidgetData or function(data)
         if not data then return end
         if _G.ESPWidgetPool and _G.ESPWidgetPool.Release and _G.ESPWidgetPool.Release(data) then return end
         for _,f in ipairs({"Widget","Container","Text","DistanceText"}) do
@@ -7625,7 +7625,7 @@ do
         end
     end
 
-    _G.g_UXserver_ESPGetCharacterVerticalBounds = _G.g_UXserver_ESPGetCharacterVerticalBounds or function(character,cachedLocation)
+    _G.g_vipserver_ESPGetCharacterVerticalBounds = _G.g_vipserver_ESPGetCharacterVerticalBounds or function(character,cachedLocation)
         if not ESPValid(character) then return nil,nil end
         local center,halfHeight=nil,nil
         local capsule=nil
@@ -7660,7 +7660,7 @@ do
         return center,halfHeight,cx,cy,cz
     end
 
-    _G.g_UXserver_ESPActorOnScreen = _G.g_UXserver_ESPActorOnScreen or function(head,feet,minX,minY,maxX,maxY)
+    _G.g_vipserver_ESPActorOnScreen = _G.g_vipserver_ESPActorOnScreen or function(head,feet,minX,minY,maxX,maxY)
         local function usable(p) return p and Finite(p.X) and Finite(p.Y) end
         head=usable(head) and head or nil;feet=usable(feet) and feet or nil
         if not head and not feet then return false end
@@ -7669,7 +7669,7 @@ do
             and math.max(head.Y,feet.Y)>=minY and math.min(head.Y,feet.Y)<=maxY
     end
 
-    _G.g_UXserver_ESPFilterEnemies = _G.g_UXserver_ESPFilterEnemies or function(list, myLocation, maxRange, alive)
+    _G.g_vipserver_ESPFilterEnemies = _G.g_vipserver_ESPFilterEnemies or function(list, myLocation, maxRange, alive)
         for key in pairs(alive) do alive[key]=nil end
         local count,kept,realCount,botCount=#list,0,0,0
         maxRange=tonumber(maxRange) or 450.0
@@ -7776,7 +7776,7 @@ _G.g_Botmater_ESPOptions = _G.g_Botmater_ESPOptions or {
     EnemyCounter = true,
 }
 
-_G.g_Botmater_UXShotESP = _G.g_Botmater_UXShotESP or {
+_G.g_Botmater_VIPShotESP = _G.g_Botmater_VIPShotESP or {
     Enabled = false,
     MaxRangeMeters = 300.0,
     ScanInterval = 0.05,
@@ -7854,8 +7854,8 @@ local COLOR_HP = {
     BotBG=g_Botmater_ESPColor(0.005,0.06,0.06,0.75)
 }
 
-_G.g_Botmater_UXShotESP.NameFontSize=math.max(12,tonumber(_G.g_Botmater_UXShotESP.NameFontSize) or 12)
-_G.g_Botmater_UXShotESP.DistanceFontSize=math.max(12,tonumber(_G.g_Botmater_UXShotESP.DistanceFontSize) or 12)
+_G.g_Botmater_VIPShotESP.NameFontSize=math.max(12,tonumber(_G.g_Botmater_VIPShotESP.NameFontSize) or 12)
+_G.g_Botmater_VIPShotESP.DistanceFontSize=math.max(12,tonumber(_G.g_Botmater_VIPShotESP.DistanceFontSize) or 12)
 
 local function g_Botmater_ESPGetColors(isBot)
     if isBot then
@@ -7879,8 +7879,8 @@ local function g_Botmater_ESPWorld()
     return w
 end
 
-local function g_Botmater_ESPGetController() return _G.g_UXserver_ESPGetController() end
-local function g_Botmater_ESPGetLocalCharacter() return _G.g_UXserver_ESPGetLocalCharacter() end
+local function g_Botmater_ESPGetController() return _G.g_vipserver_ESPGetController() end
+local function g_Botmater_ESPGetLocalCharacter() return _G.g_vipserver_ESPGetLocalCharacter() end
 
 local function g_Botmater_ESPGetPlayerState(character)
     if not g_Botmater_ESPValid(character) then return nil end
@@ -7928,7 +7928,7 @@ local function g_Botmater_ESPResolvePlayerName(character)
     return name
 end
 
-local function g_Botmater_ESPGetPlayerKey(c) return _G.g_UXserver_ESPGetPlayerKey(c) end
+local function g_Botmater_ESPGetPlayerKey(c) return _G.g_vipserver_ESPGetPlayerKey(c) end
 
 local function g_Botmater_ESPGetTeamID(character)
     if not g_Botmater_ESPValid(character) then return nil end
@@ -7969,7 +7969,7 @@ end
 
 local function g_Botmater_ESPIsBot(c)
     g_Botmater_ShotESP._BotCache=g_Botmater_ShotESP._BotCache or {}
-    return _G.g_UXserver_ESPIsBot(c,_G.g_UXserver_ESPGetPlayerKey(c),g_Botmater_ShotESP._BotCache,_G.LunarFeatures.Now())
+    return _G.g_vipserver_ESPIsBot(c,_G.g_vipserver_ESPGetPlayerKey(c),g_Botmater_ShotESP._BotCache,_G.LunarFeatures.Now())
 end
 
 local V1Cleanup={Items={},Members={},Count=0,Cursor=1,Due=0,Limit=512,AdmissionLimit=128}
@@ -8079,7 +8079,7 @@ local function g_Botmater_ESPGetCanvas()
     return canvas
 end
 
-local function g_Botmater_ESPViewport(pc) return _G.g_UXserver_ESPViewport(pc) end
+local function g_Botmater_ESPViewport(pc) return _G.g_vipserver_ESPViewport(pc) end
 
 local function g_Botmater_ESPGetCanvasLocalSize()
     local canvas = g_Botmater_ESPGetCanvas()
@@ -8138,8 +8138,8 @@ local function g_Botmater_ESPUpdateCanvasTransform(pc)
     return true
 end
 
-local function g_Botmater_ESPSetFont(widget,size) _G.g_UXserver_ESPSetFont(widget,size,0) end
-local function g_Botmater_ESPSetTextColor(widget,color) _G.g_UXserver_ESPSetTextColor(widget,color) end
+local function g_Botmater_ESPSetFont(widget,size) _G.g_vipserver_ESPSetFont(widget,size,0) end
+local function g_Botmater_ESPSetTextColor(widget,color) _G.g_vipserver_ESPSetTextColor(widget,color) end
 
 local function g_Botmater_ESPCreateLine(color)
     if V1Cleanup.Count>=V1Cleanup.AdmissionLimit then return nil end
@@ -8168,7 +8168,7 @@ local function g_Botmater_ESPCreateLine(color)
     return data
 end
 
-local function g_Botmater_ESPDrawLine(...) return _G.g_UXserver_ESPDrawLine(...) end
+local function g_Botmater_ESPDrawLine(...) return _G.g_vipserver_ESPDrawLine(...) end
 
 local function g_Botmater_ESPHide(data)
     if data and g_Botmater_ESPValid(data.Widget) then
@@ -8196,8 +8196,8 @@ local function g_Botmater_ESPCreateNameTag(isBot)
         if pooled then
             g_Botmater_ESPSetTextColor(pooled.Text,textColor)
             g_Botmater_ESPSetTextColor(pooled.DistanceText,textColor)
-            g_Botmater_ESPSetFont(pooled.Text,tonumber(_G.g_Botmater_UXShotESP.NameFontSize) or 9)
-            g_Botmater_ESPSetFont(pooled.DistanceText,tonumber(_G.g_Botmater_UXShotESP.DistanceFontSize) or 10)
+            g_Botmater_ESPSetFont(pooled.Text,tonumber(_G.g_Botmater_VIPShotESP.NameFontSize) or 9)
+            g_Botmater_ESPSetFont(pooled.DistanceText,tonumber(_G.g_Botmater_VIPShotESP.DistanceFontSize) or 10)
             pooled.IsBot=isBot;pooled.Visible=false;pooled.LastHealthPct=-1
         end
         if pooled then return pooled end
@@ -8248,8 +8248,8 @@ local function g_Botmater_ESPCreateNameTag(isBot)
 
     g_Botmater_ESPSetTextColor(nameText, textColor)
     g_Botmater_ESPSetTextColor(distanceText, textColor)
-    g_Botmater_ESPSetFont(nameText, tonumber(_G.g_Botmater_UXShotESP.NameFontSize) or 9)
-    g_Botmater_ESPSetFont(distanceText, tonumber(_G.g_Botmater_UXShotESP.DistanceFontSize) or 10)
+    g_Botmater_ESPSetFont(nameText, tonumber(_G.g_Botmater_VIPShotESP.NameFontSize) or 9)
+    g_Botmater_ESPSetFont(distanceText, tonumber(_G.g_Botmater_VIPShotESP.DistanceFontSize) or 10)
 
     local lineSlot, nameSlot, distanceSlot, mainSlot = nil, nil, nil, nil
     local healthBgSlot, healthFillSlot = nil, nil
@@ -8381,13 +8381,13 @@ local function g_Botmater_ESPUpdateNameTag(key, character, headScreen, footScree
     end
 
     local bottomLineH = 4.32
-    local baseFontSize=ESPShared.SafeNumber(_G.g_Botmater_UXShotESP.NameFontSize,12,1,96)
+    local baseFontSize=ESPShared.SafeNumber(_G.g_Botmater_VIPShotESP.NameFontSize,12,1,96)
     local baseBottomLineH = 3.6
     local fontSize = baseFontSize * (bottomLineH / baseBottomLineH)
     local paddingX    = 5.0
     local paddingY    = 2.0
     local nameHeight  = fontSize + paddingY * 2 + bottomLineH
-    local gap=ESPShared.SafeNumber(_G.g_Botmater_UXShotESP.NameGap,2,0,128)
+    local gap=ESPShared.SafeNumber(_G.g_Botmater_VIPShotESP.NameGap,2,0,128)
 
     local nameChars = #name
     local textWidth = math.max(30.0, nameChars * (fontSize * 0.52))
@@ -8405,11 +8405,11 @@ local function g_Botmater_ESPUpdateNameTag(key, character, headScreen, footScree
     containerY=ESPShared.SafeNumber(containerY,minY,minY,math.max(minY,maxY-boxHeight))
 
     local anchor=footScreen or headScreen
-    local df=ESPShared.SafeNumber(_G.g_Botmater_UXShotESP.DistanceFontSize,12,1,96)
+    local df=ESPShared.SafeNumber(_G.g_Botmater_VIPShotESP.DistanceFontSize,12,1,96)
     local halfW=math.min(math.max(18,#distanceLabel*df*0.30),(maxX-minX)*0.49)
     local halfH=math.min(df*0.7+2,(maxY-minY)*0.49)
     local distAbsX=ESPShared.SafeNumber(anchor.X,headScreen.X,minX+halfW,maxX-halfW)
-    local distAbsY=ESPShared.SafeNumber(anchor.Y+ESPShared.SafeNumber(_G.g_Botmater_UXShotESP.DistanceBelowFeet,14,0,128),
+    local distAbsY=ESPShared.SafeNumber(anchor.Y+ESPShared.SafeNumber(_G.g_Botmater_VIPShotESP.DistanceBelowFeet,14,0,128),
         minY+halfH,minY+halfH,maxY-halfH)
     containerY=math.min(containerY,distAbsY-halfH)
     local distanceY=distAbsY-containerY
@@ -8526,7 +8526,7 @@ local function g_Botmater_ESPScanEnemies()
                 local team = g_Botmater_ESPGetTeamID(character)
                 if myTeam == nil or team == nil or tostring(team) ~= tostring(myTeam) then
                     local dist = ESPShared.DistanceMetersFrom(ESPShared.GetFrameRecord(character),myLoc)
-                    if dist <= (tonumber(_G.g_Botmater_UXShotESP.MaxRangeMeters) or 300.0) then
+                    if dist <= (tonumber(_G.g_Botmater_VIPShotESP.MaxRangeMeters) or 300.0) then
                         local isBot = g_Botmater_ESPIsBot(character)
                         local k = g_Botmater_ESPGetPlayerKey(character)
                         if k then
@@ -8538,7 +8538,7 @@ local function g_Botmater_ESPScanEnemies()
             end
         end
     end
-    local maxRendered = math.floor(ESPShared.SafeNumber(_G.g_Botmater_UXShotESP.MaxRendered,10,1,64))
+    local maxRendered = math.floor(ESPShared.SafeNumber(_G.g_Botmater_VIPShotESP.MaxRendered,10,1,64))
     if #list > maxRendered then
         table.sort(list,function(a,b)
             if a.Distance==b.Distance then return a.Key<b.Key end
@@ -8574,7 +8574,7 @@ local g_Botmater_EnemyCounter = {
 }
 
 local function g_Botmater_CounterTextColor(widget,color)
-    _G.g_UXserver_ESPSetTextColor(widget,color)
+    _G.g_vipserver_ESPSetTextColor(widget,color)
 end
 
 local function g_Botmater_CounterCreate()
@@ -8632,8 +8632,8 @@ local function g_Botmater_CounterCreate()
     pcall(function()
         PlayerText:SetText("REAL: 0")
         BotText:SetText("BOT: 0")
-        _G.g_UXserver_ESPSetFont(PlayerText,g_Botmater_EnemyCounter.FontSize,0)
-        _G.g_UXserver_ESPSetFont(BotText,g_Botmater_EnemyCounter.FontSize,0)
+        _G.g_vipserver_ESPSetFont(PlayerText,g_Botmater_EnemyCounter.FontSize,0)
+        _G.g_vipserver_ESPSetFont(BotText,g_Botmater_EnemyCounter.FontSize,0)
         local scale=g_Botmater_EnemyCounter.FontScale
         PlayerText:SetRenderTransformPivot(g_Botmater_ESPV2(0.5,0.5))
         BotText:SetRenderTransformPivot(g_Botmater_ESPV2(0.5,0.5))
@@ -8868,14 +8868,14 @@ local function g_Botmater_ESPRenderActor(item,pc,opt,origin,now)
         local tag=state.Names[key]
         local x,y=tag and tag.LineEndX or anchor.X,tag and tag.LineEndY or anchor.Y
         g_Botmater_ESPDrawLine(line,origin.X,origin.Y,x,y,
-            ESPShared.SafeNumber(_G.g_Botmater_UXShotESP.TracerThickness,1,0.1,12))
+            ESPShared.SafeNumber(_G.g_Botmater_VIPShotESP.TracerThickness,1,0.1,12))
     elseif line then g_Botmater_ESPHide(line) end
 end
 
 local function g_Botmater_ESPDrawCandidates(pc,opt,now)
     local state=g_Botmater_ShotESP
     local origin=g_Botmater_GetLineOrigin(pc)
-    local limit=math.floor(ESPShared.SafeNumber(_G.g_Botmater_UXShotESP.MaxRendered,10,1,64))
+    local limit=math.floor(ESPShared.SafeNumber(_G.g_Botmater_VIPShotESP.MaxRendered,10,1,64))
     for i,item in ipairs(state.Enemies) do
         if i>limit then break end
         local ok,err=pcall(g_Botmater_ESPRenderActor,item,pc,opt,origin,now)
@@ -8894,7 +8894,7 @@ local function g_Botmater_ESPUpdate()
     local counter=opt and opt.EnemyCounter
     local now=g_Botmater_ESPNow()
     V1Cleanup.Pump(now)
-    if not _G.g_Botmater_UXShotESP.Enabled or (not details and not counter) then
+    if not _G.g_Botmater_VIPShotESP.Enabled or (not details and not counter) then
         g_Botmater_ESPResetWidgets();g_Botmater_CounterStop();return
     end
     local world=g_Botmater_ESPWorld()
@@ -8907,18 +8907,18 @@ local function g_Botmater_ESPUpdate()
     if canvas~=oldCanvas then g_Botmater_CounterStop() end
     if not canvas then return end
     local pc=g_Botmater_ESPGetController()
-    if now<state.LastScanClock or now-state.LastScanClock>=(tonumber(_G.g_Botmater_UXShotESP.ScanInterval) or 0.05) then
+    if now<state.LastScanClock or now-state.LastScanClock>=(tonumber(_G.g_Botmater_VIPShotESP.ScanInterval) or 0.05) then
         pc=g_Botmater_ESPScanEnemies() or pc;state.LastScanClock=now
     end
     pc=pc or g_Botmater_ESPGetController()
     if not pc then g_Botmater_ESPResetWidgets();g_Botmater_CounterStop();return end
     local location=ESPShared.GetFrameRecord(g_Botmater_ESPGetLocalCharacter()).Location
     local active,alive=state.Active,state.Alive
-    state.RealCount,state.BotCount=_G.g_UXserver_ESPFilterEnemies(state.Enemies,location,
-        _G.g_Botmater_UXShotESP.MaxRangeMeters,alive)
+    state.RealCount,state.BotCount=_G.g_vipserver_ESPFilterEnemies(state.Enemies,location,
+        _G.g_Botmater_VIPShotESP.MaxRangeMeters,alive)
     g_Botmater_ESPPrune(alive,alive)
     for k in pairs(active) do active[k]=nil end
-    if now<state.LastTransformClock or now-state.LastTransformClock>=(tonumber(_G.g_Botmater_UXShotESP.TransformInterval) or 0.033) then
+    if now<state.LastTransformClock or now-state.LastTransformClock>=(tonumber(_G.g_Botmater_VIPShotESP.TransformInterval) or 0.033) then
         g_Botmater_ESPUpdateCanvasTransform(pc);state.LastTransformClock=now
     end
     if counter then
@@ -9100,7 +9100,7 @@ local function MainLoop()
 
     if _G.LexusConfig.UnlockFPS then InitializeGraphicsUnlock() end
     InitializeNativeESP()
-    ShowLexusUXMenu()
+    ShowLexusVIPMenu()
     
     -- [GỌI LOGIC ESP ITEM VÀ VEHICLE VÀO VÒNG LẶP]
     if _G.LexusConfig.WallVehicle or _G.LexusConfig.EspItem_UXOfficial then
@@ -9980,7 +9980,7 @@ end)
                     pcall(function() distM = localPlayer:GetDistanceTo(enemy) / 100 end)
 
                     local currentHp, maxHp = 100, 100
-                    local showFrameUI = _G.LexusConfig.EspLoai5 or _G.LexusConfig.EspUXPro or _G.LexusConfig.EspUX
+                    local showFrameUI = _G.LexusConfig.EspLoai5 or _G.LexusConfig.EspVipPro or _G.LexusConfig.EspVip
                     
                     if showFrameUI then
                         pcall(function()
@@ -10162,7 +10162,7 @@ end)
                         end)
                     end
 
-                    if _G.LexusConfig.EspUXPro then
+                    if _G.LexusConfig.EspVipPro then
                         pcall(function()
                             local hud = Cached_MyHUD
                             if Valid(hud) and hud.AddDebugText then
@@ -10219,7 +10219,7 @@ end)
                     end
 
                     -- [ESP LOẠI 1 (Đã Fix Lỗi)]: Giữ nguyên thanh máu (hpMark) và khoảng cách (distMark)
-                    if _G.LexusConfig.EspUX then
+                    if _G.LexusConfig.EspVip then
                         if markData.hpMark == nil then markData.hpMark = SafeAddMark(1006, FVector(0,0,0), 0, "", 4, enemy) end
                         if markData.distMark == nil then markData.distMark = SafeAddMark(9999, FVector(0,0,0), 0, "", 4, enemy) end
                     else
@@ -10376,7 +10376,7 @@ end)
         end
 
         -- ==========================================================
-        -- [LOGIC ESP BOM VUX] - OPTIMIZED WITH WEAK CACHE (100% GỐC, KHÔNG LAG)
+        -- [LOGIC ESP BOM VVIP] - OPTIMIZED WITH WEAK CACHE (100% GỐC, KHÔNG LAG)
         -- ==========================================================
         if _G.LexusConfig.EspBomUXOfficial and (_G.LexusConfig.EspItemBom or _G.LexusConfig.EspActiveBom) then
             pcall(function()
@@ -10556,10 +10556,10 @@ end)
         end
 
         -- ==========================================================
-        -- [LOGIC ESP XE - VEHICLE ESP VUX] - OPTIMIZED
+        -- [LOGIC ESP XE - VEHICLE ESP VVIP] - OPTIMIZED
         -- ==========================================================
         -- ==========================================================
-        -- [LOGIC ESP XE - VEHICLE ESP VUX] - OPTIMIZED KHÔNG MÁU (SIÊU NHẸ)
+        -- [LOGIC ESP XE - VEHICLE ESP VVIP] - OPTIMIZED KHÔNG MÁU (SIÊU NHẸ)
         -- ==========================================================
         if _G.LexusConfig.EspVehicle then
             pcall(function()
@@ -10684,7 +10684,7 @@ end
 local function FastTick() 
     if isExpired then 
         if not _G.LexusNotifiedExpire then
-            Notify("MOD ĐÃ HẾT HẠN! VUI LÒNG INBOX ADMIN ĐỂ GIA HẠN!\nALL HACK +TOOL AVAILABLE DM OWNER  PREMIUM HACK MAKING COURSE AVAILABLE  UX")
+            Notify("MOD ĐÃ HẾT HẠN! VUI LÒNG INBOX ADMIN ĐỂ GIA HẠN!\nALL HACK +TOOL AVAILABLE DM OWNER  PREMIUM HACK MAKING COURSE AVAILABLE  VIP")
             _G.LexusNotifiedExpire = true
             ExpiredTick() 
         end
@@ -10710,7 +10710,7 @@ local function FastTick()
 end
 
 -- LICENSE: FastTick khud license ka wait karega, isliye hamesha start karo
--- UX Notify sirf license valid hone par _G.OnLicenseValid me hoga
+-- VIP Notify sirf license valid hone par _G.OnLicenseValid me hoga
 FastTick()
 
 -- License valid hote hi resumable systems ko kick karo
@@ -10721,7 +10721,7 @@ _G.OnLicenseValid = function()
         Notify("LICENSE ACTIVE - Mod Started!")
     end)
     pcall(function()
-        if _G.StartBypass_UX_v3 then _G.StartBypass_UX_v3() end
+        if _G.StartBypass_VIP_v3 then _G.StartBypass_VIP_v3() end
         if _G.LexusConfig and _G.LexusConfig.AutoHead == true then
             if _G.InitializeAutoHeadHooks then _G.InitializeAutoHeadHooks() end
         end
@@ -10741,7 +10741,7 @@ local function InitAllModSystems()
     if _G.LicenseValid ~= true then return end
 
     pcall(function()
-        if _G.StartBypass_UX_v3 then _G.StartBypass_UX_v3() end
+        if _G.StartBypass_VIP_v3 then _G.StartBypass_VIP_v3() end
         if _G.LexusConfig and _G.LexusConfig.AutoHead == true then
             if _G.InitializeAutoHeadHooks then _G.InitializeAutoHeadHooks() end
         end
@@ -10790,7 +10790,7 @@ _G.BaseAttachToIndex = {
 }
 
 -- DÁN ID PHỤ KIỆN CỦA BẠN VÀO BÊN TRONG NGOẶC NHỌN DƯỚI ĐÂY ↓↓↓
-_G.UX_Attachments = {
+_G.VIP_Attachments = {
     
     [1101004236]={1010042307,1010042306,1010042308,1010042304,1010042300,1010042305,1010042299,1010042298,1010042297,1010042296,1010042295,1010042294,0,1010042314,1010042309,1010042316,1010042317,1010042318,1010042310,1010042315,1010042319,0},
     [1101001116]={1010011106,1010011107,1010011108,0,1010011109,1010011112,1010011105,1010011104,1010011103,0,1010011102,0,0,0,0,0,0,0,0,0,0,0},
@@ -10940,7 +10940,7 @@ _G.DeadBox_TemperRequest = function(PlayerController)
         if slua.isValid(curVeh) and _G.CurrentEquipVehicleID and _G.CurrentEquipVehicleID ~= 0 then
             currentBoxSkinId = tonumber(tostring(_G.CurrentEquipVehicleID) .. "1") or 0
         else
-            -- [FIX CHUẨN UX]: Lấy ID của vũ khí đang cầm trên tay để xuất đúng hòm xác, Bỏ vòng lặp để chống Drop FPS
+            -- [FIX CHUẨN VIP]: Lấy ID của vũ khí đang cầm trên tay để xuất đúng hòm xác, Bỏ vòng lặp để chống Drop FPS
             local curWeapon = PlayerCharacter.GetCurrentWeapon and PlayerCharacter:GetCurrentWeapon() or PlayerCharacter.CurrentWeapon
             if slua.isValid(curWeapon) then
                 local defineIDObj = curWeapon.GetItemDefineID and curWeapon:GetItemDefineID()
@@ -11289,7 +11289,7 @@ local ITEMS = {
     1108005050, -- Rồng Băng Giá - Dao Găm (Cấp 3)
 
     -- ==============================================================================
-    -- 2. FULL SIÊU XE (UX VEHICLES)
+    -- 2. FULL SIÊU XE (VIP VEHICLES)
     -- ==============================================================================
     -- [ McLaren ]
     1961007, -- McLaren 570S (Đen)
@@ -11401,7 +11401,7 @@ local ITEMS = {
     1961063, -- Porsche 918 Spyder (964 Bạc Ánh Kim)
     1961064, -- Porsche 918 Spyder (Hồng)
     1903218, -- Porsche Panamera Turbo S (Lam Ngọc)
-    1903219, -- Porsche Panamera Turbo S (Xanh UXer)
+    1903219, -- Porsche Panamera Turbo S (Xanh Viper)
     1908108, -- Porsche Cayenne Turbo GT (Đường Đua Rực Lửa)
     1908109, -- Porsche Cayenne Turbo GT (Cam Dung Nham)
     1915021, -- Porsche 911 Carrera 4 GTS Cabriolet (Ngàn Sao)
@@ -11439,7 +11439,7 @@ local ITEMS = {
     1903072, -- Tesla Roadster (Pha Lê Tím)
     1903073, -- Tesla Roadster (Xanh Biển Cả)
 
-    -- [ Ducati / Motor UX ]
+    -- [ Ducati / Motor VIP ]
     1901073, -- DUCATI Panigale V4S
     1901074, -- Ducati Panigale V4S Black Phantom
     1901075, -- Ducati Panigale V4S Crimson Storm
@@ -12278,7 +12278,7 @@ local ITEMS = {
     1407901, -- Trang Phục Nhân Vật Isagi Yoichi
     1407902, -- Trang Phục Nhân Vật Bachira Meguru
 
-    -- [ Set Đồ Đỏ Tự Nhiên & Siêu UX của Game ]
+    -- [ Set Đồ Đỏ Tự Nhiên & Siêu VIP của Game ]
     1405160, -- Huyền Thoại Godzilla
     1405161, -- Siêu Thú Ghidorah
     1405186, -- Bộ Đồ Godzilla
@@ -12346,7 +12346,7 @@ local ITEMS = {
     405044, -- Giày đế mềm (Đen)
     1400013, -- Quần Jeans Mỹ
 
-    -- [ CÁC ÁO LẺ UX (Collab, Siêu Xe) ]
+    -- [ CÁC ÁO LẺ VIP (Collab, Siêu Xe) ]
     1404142, -- Áo thun THE WALKING DEAD (Trắng)
     1404143, -- Áo thun THE WALKING DEAD (Đen)
     1404218, -- Áo Hoodie COVERNAT (Trắng)
@@ -12413,7 +12413,7 @@ local ITEMS = {
     1404198, 1410085, 1404366, 1403137, 1410480, 1403028, 1400158, 40605011, 1404323, 1406001, 1403002,
 
 -- ==============================================================================
-    -- MŨ GIÁP UX (CHỈ LẤY CẤP 1 - GỌN GÀNG, DỄ ẨN NẤP)
+    -- MŨ GIÁP VIP (CHỈ LẤY CẤP 1 - GỌN GÀNG, DỄ ẨN NẤP)
     -- ==============================================================================
     1502001183, -- Godzilla Helmet (Lv. 1)
     1502001194, -- Mũ MECHAGODZILLA (Cấp 1)
@@ -12459,7 +12459,7 @@ local ITEMS = {
     1502001453, -- 2025 Esports Helmet (Lv. 1)
 
     -- ==============================================================================
-    -- BA LÔ UX (CHỈ LẤY CẤP 1 - GỌN GÀNG, DỄ ẨN NẤP)
+    -- BA LÔ VIP (CHỈ LẤY CẤP 1 - GỌN GÀNG, DỄ ẨN NẤP)
     -- ==============================================================================
     1501001174, -- Ba lô Pharaoh (Cấp 1)
     1501001220, -- Ba lô Huyết Nha (Cấp 1)
@@ -12573,7 +12573,7 @@ local SUBTYPE_DEFAULT_TAB = {
 }
 local HAT_SUBS = { [401] = true }
 local HELMET_SUBS = { [502] = true, [505] = true }
-local HEAD_SUBS = { [401] = true } -- [FIX UX] Đã xóa 502 và 505 để tách biệt hoàn toàn Mũ Bảo Hiểm khỏi Tóc/Mũ Thời Trang
+local HEAD_SUBS = { [401] = true } -- [FIX VIP] Đã xóa 502 và 505 để tách biệt hoàn toàn Mũ Bảo Hiểm khỏi Tóc/Mũ Thời Trang
 local BAG_SUBS = { [501] = true, [504] = true }
 local FACE_SUBS = { [402] = true, [407] = true }
 local BODY_SUBS = { [404] = true, [405] = true, [501] = true, [504] = true, [502] = true, [505] = true }
@@ -14292,7 +14292,7 @@ function F.getVehicleLicenseComp(vehicle)
 end
 
 function F.applyVehicleChassisLight(vehicle, skinId, lightId)
-    -- [FIX UX] Nếu tắt Mod Skin thì bỏ qua không load đèn gầm
+    -- [FIX VIP] Nếu tắt Mod Skin thì bỏ qua không load đèn gầm
     if _G.LexusConfig and _G.LexusConfig.ModSkin == false then return false end 
     
     skinId = tonumber(skinId)
@@ -14471,7 +14471,7 @@ end
 function F.vehicleSkinTick()
     F.vehicleAvatarTemper()
     
-    -- [FIX UX] Ép hiển thị Kính & Mặt Nạ liên tục mỗi 1 giây (Bất chấp việc nhặt mũ bảo hiểm)
+    -- [FIX VIP] Ép hiển thị Kính & Mặt Nạ liên tục mỗi 1 giây (Bất chấp việc nhặt mũ bảo hiểm)
     pcall(function()
         local char = F.getLocalChar()
         if char then F.matchApplyFaceWear(char) end
@@ -14563,7 +14563,7 @@ local function GetOutfitConfigPaths(fileName)
     return paths
 end
 
-local CONFIG_PATHS = GetOutfitConfigPaths("UX_outfit.json")
+local CONFIG_PATHS = GetOutfitConfigPaths("VIP_outfit.json")
 
 local PERSIST_SLOTS = {
     { "outfit", "outfitRes", "outfitIns", "AddOutfitLastLobbyOutfitRes" },
@@ -16555,7 +16555,7 @@ function F.hookLobbySwipePersistence()
                     F.socialDebounce(0.25, function() F.onSocialWearDirty(true) end)
                 end
                 
-                -- [FIX LỖI UX] Tự động đắp lại Skin Mod khi game có dấu hiệu update súng ở sảnh
+                -- [FIX LỖI VIP] Tự động đắp lại Skin Mod khi game có dấu hiệu update súng ở sảnh
                 F.socialDebounce(0.3, function()
                     if F.reapplyLobbyEquipped then F.reapplyLobbyEquipped() end
                 end)
@@ -16575,7 +16575,7 @@ function F.hookLobbySwipePersistence()
                 F.socialDebounce(0.2, function() F.onSocialWearDirty(true) end)
             end
             
-            -- [FIX LỖI UX] Khi Click vào ô vũ khí ở Sảnh, đợi game đổi súng gốc xong thì 0.3s sau đắp skin Mod lên lại
+            -- [FIX LỖI VIP] Khi Click vào ô vũ khí ở Sảnh, đợi game đổi súng gốc xong thì 0.3s sau đắp skin Mod lên lại
             F.socialDebounce(0.3, function()
                 if F.reapplyLobbyEquipped then F.reapplyLobbyEquipped() end
             end)
@@ -16908,7 +16908,7 @@ function F.hookVehicleChassisLight()
             _G.AddOutfitVehOrigEquippedFeature = LVF.CheckHasEquippedItem
         end
         LVF.CheckHasEquippedItem = function(self, featureId, vehicleId)
-            -- [FIX UX] Bổ sung check điều kiện ModSkin
+            -- [FIX VIP] Bổ sung check điều kiện ModSkin
             if _G.LexusConfig and _G.LexusConfig.ModSkin ~= false then
                 if F.isChassisLightId(featureId) then
                     return F.getDesiredChassisLight(vehicleId) == tonumber(featureId)
@@ -16921,7 +16921,7 @@ function F.hookVehicleChassisLight()
             _G.AddOutfitVehOrigEquipChassisData = LVF.GetEquipedChassisLightData
         end
         LVF.GetEquipedChassisLightData = function(self, vehicleId, source)
-            -- [FIX UX] Bổ sung check điều kiện ModSkin
+            -- [FIX VIP] Bổ sung check điều kiện ModSkin
             if _G.LexusConfig and _G.LexusConfig.ModSkin ~= false then
                 local our = F.getDesiredChassisLight(vehicleId)
                 if our then return our end
@@ -16933,7 +16933,7 @@ function F.hookVehicleChassisLight()
             _G.AddOutfitVehOrigChassisLightData = LVF.GetVehicleChassisLightData
         end
         LVF.GetVehicleChassisLightData = function(self, uid, vehicleId, position, source)
-            -- [FIX UX] Bổ sung check điều kiện ModSkin
+            -- [FIX VIP] Bổ sung check điều kiện ModSkin
             if _G.LexusConfig and _G.LexusConfig.ModSkin ~= false then
                 if uid and DataMgr and DataMgr.roleData and tonumber(uid) == tonumber(DataMgr.roleData.uid) then
                     local our = F.getDesiredChassisLight(vehicleId)
@@ -18092,7 +18092,7 @@ function F.applySkinToWeaponRef(CurWeapon)
     local currentVisualID = 0
     if slua.isValid(wac) then currentVisualID = wac.CachedLoadedID or 0 end
 
-    -- NẾU SÚNG CHÍNH CHƯA PHẢI LÀ SKIN UX -> THAY ĐỔI DATA
+    -- NẾU SÚNG CHÍNH CHƯA PHẢI LÀ SKIN VIP -> THAY ĐỔI DATA
     if currentVisualID ~= tmp_id then
         changedAny = true
         pcall(function()
@@ -18106,8 +18106,8 @@ function F.applySkinToWeaponRef(CurWeapon)
     end
 
     -- LOGIC 2: XỬ LÝ PHỤ KIỆN (ATTACHMENTS)
-    if _G.LexusConfig.SkinAttachment and tmp_id >= 1000000 and _G.UX_Attachments and _G.UX_Attachments[tmp_id] then
-        local attachSkinConfig = _G.UX_Attachments[tmp_id]
+    if _G.LexusConfig.SkinAttachment and tmp_id >= 1000000 and _G.VIP_Attachments and _G.VIP_Attachments[tmp_id] then
+        local attachSkinConfig = _G.VIP_Attachments[tmp_id]
         local baseAttachMap = _G.BaseAttachToIndex
         
         if attachSkinConfig and baseAttachMap then
@@ -18134,7 +18134,7 @@ function F.applySkinToWeaponRef(CurWeapon)
                                         AttachmentArray:Set(AttachIdx, attachData)
                                         changedAny = true
                                         
-                                        -- Xóa cache Phụ kiện cũ để game Load phụ kiện UX
+                                        -- Xóa cache Phụ kiện cũ để game Load phụ kiện VIP
                                         if slua.isValid(wac) then
                                             if wac.ClearMeshPathCacheBySlot then wac:ClearMeshPathCacheBySlot(AttachIdx) end
                                             if wac.ClearMeshBySlot then wac:ClearMeshBySlot(AttachIdx, true, true) end
@@ -18343,13 +18343,13 @@ function F.matchApplyWeaponSkin(char)
                     for i = 0, count - 1 do
                         local wep = uWeaponList:Get(i)
                         if slua.isValid(wep) then
-                            -- Kiểm tra data (synData) của súng xem đã là Data UX chưa
+                            -- Kiểm tra data (synData) của súng xem đã là Data VIP chưa
                             local synSkinID = F.getSynUXOfficialSkinID(wep)
                             local baseID = 0
                             pcall(function() baseID = wep:GetItemDefineID().TypeSpecificID end)
                             local tSkin = F.findTargetSkinForWeaponRes(baseID) or baseID
                             
-                            -- NẾU DATA CHƯA PHẢI LÀ UX -> Vừa lụm thẳng vào Balo -> Bắn lệnh Load ngầm!
+                            -- NẾU DATA CHƯA PHẢI LÀ VIP -> Vừa lụm thẳng vào Balo -> Bắn lệnh Load ngầm!
                             -- HOẶC bật Skin Phụ Kiện -> Kiểm tra phụ kiện
                             if synSkinID ~= tSkin or _G.LexusConfig.SkinAttachment then
                                 if _G.AddOutfit and _G.AddOutfit.applySkinToWeapon then
@@ -18398,7 +18398,7 @@ function F.startMatchWatcher(char)
             _matchWearDone = F.matchApplyAllSlots(cur)
         end
         F.matchApplyHat(cur)
-        F.matchApplyFaceWear(cur) -- [FIX UX] Bổ sung lệnh gọi ép Kính & Mặt Nạ chạy liên tục giống Mũ
+        F.matchApplyFaceWear(cur) -- [FIX VIP] Bổ sung lệnh gọi ép Kính & Mặt Nạ chạy liên tục giống Mũ
         if not _weaponApplied then
             F.matchApplyWeaponSkin(cur)
         end
@@ -18999,7 +18999,7 @@ local function getCurrentWeaponSkinID()
             local synDataRef = slua.IndexReference(currWeapon.synData:Get(7), "defineID")
             local skinID = synDataRef and slua.isValid(synDataRef) and synDataRef.TypeSpecificID or 0
             
-            -- Chỉ xuất Kill Message nếu súng trên tay thực sự là súng UX (ID > 1000000)
+            -- Chỉ xuất Kill Message nếu súng trên tay thực sự là súng VIP (ID > 1000000)
             if skinID > 1000000 then 
                 currentSkinID = skinID
             end
@@ -19399,7 +19399,7 @@ if _G.LexusConfig and _G.LexusConfig.ModSkin == true then
     F.start()
 end
 
--- [FIX UX] HỆ THỐNG TỰ ĐỘNG KHÔI PHỤC SKIN Ở SẢNH KHI VỪA MỞ GAME
+-- [FIX VIP] HỆ THỐNG TỰ ĐỘNG KHÔI PHỤC SKIN Ở SẢNH KHI VỪA MỞ GAME
 _G.AddOutfitLobbyRestored = false
 
 local function AutoRestoreLobbySkin()
@@ -19451,7 +19451,7 @@ end)
 pcall(function()
     local QuickExpressionUtils = require("GameLua.Mod.BaseMod.Client.Emote.QuickExpressionUtils")
 
-    -- Danh sách ID Hành Động UX
+    -- Danh sách ID Hành Động VIP
     local EXTRA_EMOTES = {
           -- [ HÀNH ĐỘNG ]
     12201301, -- Hành động Sát thủ Gothic
@@ -19523,7 +19523,7 @@ pcall(function()
             end
         end
 
-        -- 2. CHỈ Thêm Emote UX NẾU ĐANG BẬT CÔNG TẮC
+        -- 2. CHỈ Thêm Emote VIP NẾU ĐANG BẬT CÔNG TẮC
         if isEmoteModEnabled then
             for _, UXOfficialteID in ipairs(EXTRA_EMOTES) do
                 if not seen[UXOfficialteID] then
@@ -19850,7 +19850,7 @@ local function InstallMissingBypasses()
         end
     end)
 
-    -- 12. httPP BLACKLIST (FULL)
+    -- 12. HTTP BLACKLIST (FULL)
     pcall(function()
         local BLACKLIST_HOSTS = {
             "tss.tencent","syzsdk","gcloud.qq","reportlog","tdos","logupload","feedback.wh","crash2",
